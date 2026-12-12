@@ -1,0 +1,358 @@
+/* Reset simple et police Epilogue */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Epilogue', sans-serif;
+    background: #FFFFFF;
+    color: #1E2022;
+    height: 100vh;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- Écran d'authentification --- */
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #F2F4F7;
+}
+
+.auth-card {
+    background: #FFFFFF;
+    padding: 32px;
+    border: 1px solid #E2E5EA;
+    border-radius: 8px;
+    width: 360px;
+}
+
+.auth-card h1 {
+    font-size: 24px;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    color: #7A7D85;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.auth-tabs {
+    display: flex;
+    margin-bottom: 16px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #E2E5EA;
+    background: #F2F4F7;
+    color: #7A7D85;
+    cursor: pointer;
+    font-family: 'Epilogue', sans-serif;
+}
+
+.tab-btn.active {
+    background: #1DBF73;
+    color: #FFFFFF;
+    border-color: #1DBF73;
+}
+
+#auth-form {
+    display: flex;
+    flex-direction: column;
+}
+
+#auth-form input {
+    padding: 10px;
+    margin-bottom: 12px;
+    border: 1px solid #E2E5EA;
+    border-radius: 6px;
+    font-family: 'Epilogue', sans-serif;
+}
+
+.feedback {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #7A7D85;
+}
+
+.feedback.error {
+    color: #D93025;
+}
+
+.feedback.success {
+    color: #1DBF73;
+}
+
+/* --- Boutons communs --- */
+
+.btn-primary {
+    padding: 10px 16px;
+    background: #1DBF73;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Epilogue', sans-serif;
+    font-weight: 600;
+}
+
+.btn-secondary {
+    padding: 8px 12px;
+    background: #F2F4F7;
+    color: #1E2022;
+    border: 1px solid #E2E5EA;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Epilogue', sans-serif;
+}
+
+/* --- Interface principale de chat --- */
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    border-bottom: 1px solid #E2E5EA;
+    background: #FFFFFF;
+}
+
+.brand {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1DBF73;
+}
+
+.user-bar {
+    display: flex;
+    align-items: center;
+}
+
+.user-bar span {
+    margin-right: 12px;
+    font-size: 14px;
+    color: #7A7D85;
+}
+
+.main-layout {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Liste des utilisateurs à gauche */
+
+.users-panel {
+    width: 260px;
+    background: #F2F4F7;
+    border-right: 1px solid #E2E5EA;
+    padding: 16px;
+    overflow-y: auto;
+}
+
+.users-panel h2 {
+    font-size: 15px;
+    color: #7A7D85;
+    margin-bottom: 12px;
+}
+
+.users-list {
+    list-style: none;
+}
+
+.user-item {
+    padding: 10px 12px;
+    margin-bottom: 6px;
+    background: #FFFFFF;
+    border: 1px solid #E2E5EA;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.user-item.active {
+    background: #1DBF73;
+    color: #FFFFFF;
+    border-color: #1DBF73;
+}
+
+/* Zone de conversation à droite */
+
+.chat-panel {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    background: #FFFFFF;
+}
+
+.chat-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid #E2E5EA;
+    font-weight: 600;
+}
+
+.messages-list {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 16px 20px;
+    overflow-y: auto;
+}
+
+/* Bulles de messages : envoyés à droite, reçus à gauche */
+
+.message-bubble {
+    max-width: 70%;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+.message-sent {
+    align-self: flex-end;
+    background: #1DBF73;
+    color: #FFFFFF;
+}
+
+.message-received {
+    align-self: flex-start;
+    background: #F2F4F7;
+    color: #1E2022;
+}
+
+.message-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    margin-bottom: 4px;
+    opacity: 0.85;
+}
+
+.message-content {
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.msg-to-task-btn {
+    background: transparent;
+    border: none;
+    font-size: 11px;
+    cursor: pointer;
+    color: inherit;
+    opacity: 0.8;
+    font-family: 'Epilogue', sans-serif;
+}
+
+.message-form {
+    display: flex;
+    padding: 12px 20px;
+    border-top: 1px solid #E2E5EA;
+}
+
+.message-form input {
+    flex: 1;
+    padding: 10px;
+    margin-right: 10px;
+    border: 1px solid #E2E5EA;
+    border-radius: 6px;
+    font-family: 'Epilogue', sans-serif;
+}
+
+/* --- Section Shared Tasks --- */
+
+.tasks-section {
+    padding: 14px 20px;
+    border-top: 1px solid #E2E5EA;
+    background: #F2F4F7;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.tasks-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.tasks-header h3 {
+    font-size: 14px;
+    color: #1E2022;
+}
+
+.task-form {
+    display: flex;
+    margin-bottom: 10px;
+}
+
+.task-form input {
+    padding: 8px;
+    margin-right: 8px;
+    border: 1px solid #E2E5EA;
+    border-radius: 6px;
+    font-family: 'Epilogue', sans-serif;
+}
+
+.task-form input[type="text"] {
+    flex: 1;
+}
+
+.tasks-list {
+    list-style: none;
+}
+
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    margin-bottom: 6px;
+    background: #FFFFFF;
+    border: 1px solid #E2E5EA;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.task-left {
+    display: flex;
+    align-items: center;
+}
+
+.task-left input[type="checkbox"] {
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+.task-done {
+    text-decoration: line-through;
+    color: #7A7D85;
+}
+
+.task-date {
+    margin-left: 8px;
+    font-size: 12px;
+    color: #7A7D85;
+}
+
+.task-delete-btn {
+    background: transparent;
+    border: none;
+    color: #7A7D85;
+    cursor: pointer;
+    font-size: 14px;
+}

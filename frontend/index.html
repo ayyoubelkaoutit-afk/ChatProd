@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatProd</title>
+    <!-- Police Epilogue demandée par le cahier des charges -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Vue 1 : Connexion et Inscription -->
+    <div id="auth-view" class="auth-container">
+        <div class="auth-card">
+            <h1>ChatProd</h1>
+            <p class="subtitle">Chat 1-à-1 en temps réel</p>
+
+            <!-- Boutons pour basculer entre Connexion et Inscription -->
+            <div class="auth-tabs">
+                <button id="tab-login" class="tab-btn active" type="button">Connexion</button>
+                <button id="tab-register" class="tab-btn" type="button">Inscription</button>
+            </div>
+
+            <form id="auth-form">
+                <input id="auth-username" type="text" placeholder="Nom d'utilisateur" required>
+                <input id="auth-password" type="password" placeholder="Mot de passe" required>
+                <button id="auth-submit" class="btn-primary" type="submit">Se connecter</button>
+            </form>
+
+            <p id="auth-feedback" class="feedback"></p>
+        </div>
+    </div>
+
+    <!-- Vue 2 : Application de chat (masquée tant que non connecté) -->
+    <div id="chat-view" class="app-container hidden">
+        <header class="topbar">
+            <span class="brand">ChatProd</span>
+            <div class="user-bar">
+                <span id="current-user-label"></span>
+                <button id="logout-btn" class="btn-secondary" type="button">Déconnexion</button>
+            </div>
+        </header>
+
+        <div class="main-layout">
+            <!-- Colonne gauche : liste des autres utilisateurs inscrits -->
+            <aside class="users-panel">
+                <h2>Utilisateurs</h2>
+                <ul id="users-list" class="users-list"></ul>
+            </aside>
+
+            <!-- Colonne droite : conversation et tâches partagées -->
+            <section class="chat-panel">
+                <div id="chat-header" class="chat-header">
+                    Sélectionnez un utilisateur pour discuter
+                </div>
+
+                <!-- Zone d'affichage de l'historique et des nouveaux messages -->
+                <div id="messages-list" class="messages-list"></div>
+
+                <!-- Formulaire d'envoi de message -->
+                <form id="message-form" class="message-form hidden">
+                    <input id="message-input" type="text" placeholder="Écrire un message..." required>
+                    <button class="btn-primary" type="submit">Envoyer</button>
+                </form>
+
+                <!-- Section secondaire : tâches partagées de la conversation -->
+                <div id="tasks-section" class="tasks-section hidden">
+                    <div class="tasks-header">
+                        <h3>Shared Tasks</h3>
+                        <button id="show-task-form-btn" class="btn-secondary" type="button">Add Task</button>
+                    </div>
+
+                    <!-- Formulaire simple affiché au clic sur Add Task -->
+                    <form id="task-form" class="task-form hidden">
+                        <input id="task-title-input" type="text" placeholder="Titre de la tâche" required>
+                        <input id="task-date-input" type="date">
+                        <button class="btn-primary" type="submit">Valider</button>
+                    </form>
+
+                    <ul id="tasks-list" class="tasks-list"></ul>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
